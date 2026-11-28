@@ -68,3 +68,9 @@ struct ProductsResponse: Codable {
     let message: String?
     let products: [Product]?
 }
+
+struct UploadDataResponse: Codable {
+    let success: Bool
+    let message: String
+    let downloadUrl: URL?
+}
