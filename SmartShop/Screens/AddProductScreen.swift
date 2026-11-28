@@ -15,6 +15,8 @@ struct AddProductScreen: View {
     @State private var name = ""
     @State private var description = ""
     @State private var price: Double = 0
+    @State private var image: UIImage?
+    @State private var showImagePicker = false
 
     private var isFormValid: Bool {
         !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -40,6 +42,16 @@ struct AddProductScreen: View {
                         .frame(height: 100)
                 }
 
+                Button("Add photo", systemImage: "plus") {
+                    showImagePicker.toggle()
+                }
+
+                if let image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 200, height: 200)
+                }
             }
             .navigationTitle("New Product")
             .toolbar {
@@ -58,6 +70,9 @@ struct AddProductScreen: View {
                     .disabled(!isFormValid)
                 }
             }
+            .sheet(isPresented: $showImagePicker) {
+                UIImagePickerControllerRepresentable(image: $image)
+            }
         }
     }
 
@@ -68,7 +83,9 @@ struct AddProductScreen: View {
             name: name,
             description: description,
             price: price,
-            photoUrl: URL(string: "http://localhost:8080/uploads/chair-photo.png"),
+            photoUrl: URL(
+                string: "http://localhost:8080/uploads/chair-photo.png"
+            ),
             userId: userId
         )
 
