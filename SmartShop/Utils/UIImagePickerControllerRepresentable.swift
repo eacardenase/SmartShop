@@ -40,6 +40,7 @@ struct UIImagePickerControllerRepresentable: UIViewControllerRepresentable {
 
         vc.allowsEditing = false
         vc.delegate = context.coordinator
+        vc.sourceType = .camera
 
         return vc
     }

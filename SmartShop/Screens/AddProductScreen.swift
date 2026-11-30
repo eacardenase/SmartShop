@@ -40,10 +40,17 @@ struct AddProductScreen: View {
                 Section("Description") {
                     TextEditor(text: $description)
                         .frame(height: 100)
-                }
 
-                Button("Add photo", systemImage: "plus") {
-                    showImagePicker.toggle()
+                    HStack {
+                        Button {
+                            showImagePicker.toggle()
+                        } label: {
+                            Image(systemName: "camera.fill")
+                                .foregroundStyle(.blue)
+                        }
+                    }
+                    .font(.title)
+                    .buttonStyle(.plain)
                 }
 
                 if let image {
