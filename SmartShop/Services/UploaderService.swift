@@ -54,17 +54,17 @@ struct UploaderService {
 
         body.append("--\(boundary)\(linebreak)".data(using: .utf8)!)
         body.append(
+            "Content-Disposition: form-data; name=\"image\"; filename=\"upload.png\"\(linebreak)"
+                .data(using: .utf8)!
+        )
+        body.append(
             "Content-Type: \(mimeType.value)\(linebreak)\(linebreak)".data(
                 using: .utf8
             )!
         )
-        body.append(
-            "Content-Disposition: form-data; name=\"image\"; filename=\"upload.png\"\(linebreak)"
-                .data(using: .utf8)!
-        )
         body.append(data)
         body.append("\(linebreak)".data(using: .utf8)!)
-        body.append("--\(boundary)\(linebreak)".data(using: .utf8)!)
+        body.append("--\(boundary)--\(linebreak)".data(using: .utf8)!)
 
         return body
     }
