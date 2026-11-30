@@ -5,6 +5,7 @@
 //  Created by Edwin Cardenas on 9/19/26.
 //
 
+import PhotosUI
 import SwiftUI
 
 struct AddProductScreen: View {
@@ -15,6 +16,7 @@ struct AddProductScreen: View {
     @State private var name = ""
     @State private var description = ""
     @State private var price: Double = 0
+    @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var image: UIImage?
     @State private var showImagePicker = false
 
@@ -41,26 +43,51 @@ struct AddProductScreen: View {
                     TextEditor(text: $description)
                         .frame(height: 100)
 
-                    HStack {
+                    HStack(spacing: 8) {
                         Button {
                             showImagePicker.toggle()
                         } label: {
                             Image(systemName: "camera.fill")
-                                .foregroundStyle(.blue)
+                        }
+
+                        PhotosPicker(
+                            selection: $selectedPhotoItem,
+                            matching: .images,
+                            photoLibrary: .shared()
+                        ) {
+                            Image(systemName: "photo.on.rectangle")
                         }
                     }
                     .font(.title)
+                    .foregroundStyle(.blue)
                     .buttonStyle(.plain)
                 }
 
                 if let image {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 200, height: 200)
+                    Section("Selected photo") {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                    }
                 }
             }
             .navigationTitle("New Product")
+            .onChange(of: selectedPhotoItem) { oldValue, newValue in
+                selectedPhotoItem?.loadTransferable(type: Data.self) {
+                    result in
+
+                    switch result {
+                    case .success(let data):
+                        if let data {
+                            image = UIImage(data: data)
+                        }
+                    case .failure(let error):
+                        print(
+                            "DEBUG: Failed to get selected photo with error \(error.localizedDescription)"
+                        )
+                    }
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .cancel) {
