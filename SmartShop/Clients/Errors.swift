@@ -11,9 +11,10 @@ enum ProductsError: Error {
     case message(String?)
 }
 
-enum ProductSaveError: Error {
+enum ProductError: Error {
     case missingUserId
     case invalidPrice
     case operationFailed(String)
     case missingImage
+    case uploadFailed(String)
 }

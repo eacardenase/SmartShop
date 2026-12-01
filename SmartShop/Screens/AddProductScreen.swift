@@ -9,7 +9,8 @@ import PhotosUI
 import SwiftUI
 
 struct AddProductScreen: View {
-    @Environment(ProductStore.self) var productStore
+    @Environment(ProductStore.self) private var productStore
+    @Environment(\.uploaderService) private var uploaderService
     @Environment(\.dismiss) var dismiss
     @AppStorage("userId") private var userId: Int?
 
@@ -113,22 +114,34 @@ struct AddProductScreen: View {
     private func saveProduct() async {
         guard let userId else { return }
 
-        let product = Product(
-            name: name,
-            description: description,
-            price: price,
-            photoUrl: URL(
-                string: "http://localhost:8080/uploads/chair-photo.png"
-            ),
-            userId: userId
-        )
-
         do {
+            guard let image, let imageData = image.pngData() else {
+                throw ProductError.missingImage
+            }
+
+            let uploadDataResponse = try await uploaderService.upload(
+                data: imageData
+            )
+
+            guard uploadDataResponse.success,
+                let downloadUrl = uploadDataResponse.downloadUrl
+            else {
+                throw ProductError.uploadFailed(uploadDataResponse.message)
+            }
+
+            let product = Product(
+                name: name,
+                description: description,
+                price: price,
+                photoUrl: downloadUrl,
+                userId: userId
+            )
+
             try await productStore.saveProduct(product)
             dismiss()
         } catch {
             print(
-                "DEBUG: Failed to save product with error \(error.localizedDescription)"
+                "DEBUG: Failed to save product with error: \(error.localizedDescription)"
             )
         }
     }
@@ -138,5 +151,9 @@ struct AddProductScreen: View {
     NavigationStack {
         AddProductScreen()
             .environment(ProductStore(httpClient: .development))
+            .environment(
+                \.uploaderService,
+                UploaderService(httpClient: .development)
+            )
     }
 }

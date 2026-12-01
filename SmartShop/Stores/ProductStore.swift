@@ -60,7 +60,7 @@ class ProductStore {
         let response = try await httpClient.load(resource)
 
         guard response.success else {
-            throw ProductSaveError.operationFailed(response.message ?? "")
+            throw ProductError.operationFailed(response.message ?? "")
         }
 
         myProducts.append(product)
