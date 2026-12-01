@@ -73,21 +73,17 @@ struct AddProductScreen: View {
                 }
             }
             .navigationTitle("New Product")
-            .onChange(of: selectedPhotoItem) { oldValue, newValue in
-                selectedPhotoItem?.loadTransferable(type: Data.self) {
-                    result in
+            .task(id: selectedPhotoItem) {
+                guard
+                    let selectedPhotoItem,
+                    let data = try? await selectedPhotoItem.loadTransferable(type: Data.self)
+                else {
+                    print("DEBUG: Failed to get selected photo.")
 
-                    switch result {
-                    case .success(let data):
-                        if let data {
-                            image = UIImage(data: data)
-                        }
-                    case .failure(let error):
-                        print(
-                            "DEBUG: Failed to get selected photo with error \(error.localizedDescription)"
-                        )
-                    }
+                    return
                 }
+
+                image = UIImage(data: data)
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
