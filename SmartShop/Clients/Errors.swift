@@ -13,6 +13,7 @@ enum ProductsError: Error {
 
 enum ProductError: Error {
     case missingUserId
+    case productNotFound
     case invalidPrice
     case operationFailed(String)
     case missingImage

@@ -65,4 +65,24 @@ class ProductStore {
 
         myProducts.append(product)
     }
+
+    func deleteProduct(_ product: Product) async throws {
+        guard let productId = product.id else {
+            throw ProductError.productNotFound
+        }
+
+        let resource = Resourse(
+            url: Constants.Urls.deleteProduct(productId),
+            method: .delete,
+            modelType: DeleteProductResponse.self
+        )
+
+        let response = try await httpClient.load(resource)
+
+        guard response.success else {
+            throw ProductError.operationFailed(response.message)
+        }
+
+        myProducts = myProducts.filter { $0.id != productId }
+    }
 }

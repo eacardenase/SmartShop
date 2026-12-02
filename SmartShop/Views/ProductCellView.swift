@@ -41,7 +41,7 @@ struct ProductCellView: View {
     }
 }
 
-private struct ProductImage: View {
+struct ProductImage: View {
     let photoUrl: URL?
 
     var body: some View {

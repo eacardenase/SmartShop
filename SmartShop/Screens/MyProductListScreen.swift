@@ -14,7 +14,11 @@ struct MyProductListScreen: View {
 
     var body: some View {
         List(productStore.myProducts) { product in
-            ProductCellView(product: product, isPrivate: true)
+            NavigationLink {
+                ProductDetailScreen(product: product)
+            } label: {
+                ProductCellView(product: product, isPrivate: true)
+            }
         }
         .listStyle(.plain)
         .navigationTitle("My Products")

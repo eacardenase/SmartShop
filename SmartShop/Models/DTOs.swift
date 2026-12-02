@@ -7,18 +7,24 @@
 
 import Foundation
 
-struct ErrorResponse: Codable {
+protocol GenericServerResponse {
+    var success: Bool { get }
+    var message: String { get }
+}
+
+struct ErrorResponse: GenericServerResponse, Codable {
+    let success: Bool
     let message: String
 }
 
-struct RegisterResponse: Codable {
+struct RegisterResponse: GenericServerResponse, Codable {
     let success: Bool
-    let message: String?
+    let message: String
 }
 
-struct LoginResponse: Codable {
+struct LoginResponse: GenericServerResponse, Codable {
     let success: Bool
-    let message: String?
+    let message: String
     let userId: Int
     let username: String
     let token: String
@@ -46,7 +52,8 @@ extension Product {
     static var preview: Product = .init(
         id: 1,
         name: "Chair",
-        description: "This is an awesome chair",
+        description:
+            "Fugiat et aute cupidatat labore elit tempor pariatur et officia nulla deserunt proident nisi ullamco. Ex incididunt adipisicing dolore pariatur dolor veniam ad exercitation duis nostrud. Fugiat occaecat enim proident ipsum et irure amet veniam dolore sunt. Ut dolor aliquip veniam ad ad fugiat proident proident labore amet cillum aute. Lorem qui commodo duis duis commodo labore eiusmod et elit.",
         price: 850,
         photoUrl: URL(string: "http://localhost:8080/uploads/chair-photo.png"),
         userId: 14
@@ -57,19 +64,24 @@ extension Product {
     }
 }
 
-struct CreateProductResponse: Codable {
+struct CreateProductResponse: GenericServerResponse, Codable {
     let success: Bool
-    let message: String?
+    let message: String
     let product: Product
 }
 
-struct ProductsResponse: Codable {
+struct DeleteProductResponse: GenericServerResponse, Codable {
     let success: Bool
-    let message: String?
+    var message: String
+}
+
+struct ProductsResponse: GenericServerResponse, Codable {
+    let success: Bool
+    let message: String
     let products: [Product]?
 }
 
-struct UploadDataResponse: Codable {
+struct UploadDataResponse: GenericServerResponse, Codable {
     let success: Bool
     let message: String
     let downloadUrl: URL?
