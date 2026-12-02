@@ -22,6 +22,14 @@ struct MyProductListScreen: View {
         }
         .listStyle(.plain)
         .navigationTitle("My Products")
+        .overlay(alignment: .center) {
+            if productStore.myProducts.isEmpty {
+                ContentUnavailableView(
+                    "No products available",
+                    systemImage: "list.clipboard"
+                )
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Add", systemImage: "plus", role: .confirm) {
