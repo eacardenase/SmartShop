@@ -15,6 +15,7 @@ struct ProductListScreen: View {
             ProductCellView(product: product)
         }
         .navigationTitle("Products")
+        .listStyle(.plain)
         .task {
             do {
                 try await productStore.loadAllProducts()

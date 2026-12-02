@@ -9,37 +9,80 @@ import SwiftUI
 
 struct ProductCellView: View {
     let product: Product
+    let isPrivate: Bool
+
+    init(product: Product, isPrivate: Bool = false) {
+        self.product = product
+        self.isPrivate = isPrivate
+    }
 
     var body: some View {
-        VStack(alignment: .leading) {
-            AsyncImage(url: product.photoUrl) { img in
-                img
-                    .resizable()
-                    .frame(width: 300, height: 300)
-                    .clipShape(.rect(cornerRadius: 25, style: .continuous))
-                    .scaledToFit()
-            } placeholder: {
-                ZStack {
-                    Rectangle()
-                        .fill(.gray.opacity(0.5))
-                        .clipShape(.rect(cornerRadius: 25))
-                        .frame(width: 300, height: 300)
+        if isPrivate {
+            HStack(spacing: 20) {
+                ProductImage(photoUrl: product.photoUrl)
+                    .frame(width: 100, height: 100)
 
-                    ProgressView()
-                }
+                ProductDetails(
+                    name: product.name,
+                    price: product.price,
+                    isPrivate: isPrivate
+                )
+                .padding(.horizontal, 16)
             }
+        } else {
+            VStack {
+                ProductImage(photoUrl: product.photoUrl)
+                    .frame(width: 300, height: 300)
 
-            HStack {
-                Text(product.name)
-                    .font(.title)
-
-                Spacer()
-
-                Text(product.price, format: .currency(code: "USD"))
-                    .font(.title2)
+                ProductDetails(name: product.name, price: product.price)
+                    .padding(.horizontal, 16)
             }
         }
-        .padding()
+    }
+}
+
+private struct ProductImage: View {
+    let photoUrl: URL?
+
+    var body: some View {
+        AsyncImage(url: photoUrl) { img in
+            img
+                .resizable()
+                .clipShape(.rect(cornerRadius: 25, style: .continuous))
+                .scaledToFit()
+        } placeholder: {
+            ZStack {
+                Rectangle()
+                    .fill(.gray.opacity(0.5))
+                    .clipShape(.rect(cornerRadius: 25))
+
+                ProgressView()
+            }
+        }
+    }
+}
+
+private struct ProductDetails: View {
+    let name: String
+    let price: Double
+    let isPrivate: Bool
+
+    init(name: String, price: Double, isPrivate: Bool = false) {
+        self.name = name
+        self.price = price
+        self.isPrivate = isPrivate
+    }
+
+    var body: some View {
+        HStack(alignment: isPrivate ? .top : .center) {
+            Text(name)
+                .font(.title)
+
+            Spacer()
+
+            Text(price, format: .currency(code: "USD"))
+                .font(.title2)
+        }
     }
 }
 
