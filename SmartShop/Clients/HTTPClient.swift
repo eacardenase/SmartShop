@@ -57,7 +57,7 @@ enum HTTPMethod {
     }
 }
 
-struct Resourse<T: Codable> {
+struct Resourse<T: Codable & GenericServerResponse> {
     let url: URL
     var method: HTTPMethod = .get([])
     var headers: [String: String]?

@@ -54,7 +54,7 @@ struct LoginScreen: View {
             )
 
             guard response.success else {
-                message = response.message ?? ""
+                message = response.message
 
                 return
             }
