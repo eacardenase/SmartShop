@@ -29,11 +29,15 @@ struct ProductCellView: View {
                 }
             }
 
-            Text(product.name)
-                .font(.title)
+            HStack {
+                Text(product.name)
+                    .font(.title)
 
-            Text(product.price, format: .currency(code: "USD"))
-                .font(.title2)
+                Spacer()
+
+                Text(product.price, format: .currency(code: "USD"))
+                    .font(.title2)
+            }
         }
         .padding()
     }
