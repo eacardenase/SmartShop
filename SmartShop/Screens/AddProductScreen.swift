@@ -12,7 +12,7 @@ struct AddProductScreen: View {
     var product: Product?
 
     @Environment(ProductStore.self) private var productStore
-    @Environment(\.uploaderService) private var uploaderService
+    @Environment(\.mediaManager) private var mediaManager
     @Environment(\.dismiss) var dismiss
     @AppStorage("userId") private var userId: Int?
 
@@ -126,7 +126,7 @@ struct AddProductScreen: View {
                 throw ProductError.missingImage
             }
 
-            let uploadDataResponse = try await uploaderService.upload(
+            let uploadDataResponse = try await mediaManager.upload(
                 data: imageData
             )
 
@@ -164,10 +164,7 @@ struct AddProductScreen: View {
     NavigationStack {
         AddProductScreen(product: nil)
             .environment(ProductStore(httpClient: .development))
-            .environment(
-                \.uploaderService,
-                UploaderService(httpClient: .development)
-            )
+            .environment(\.mediaManager, MediaManager(httpClient: .development))
     }
 }
 
@@ -175,9 +172,6 @@ struct AddProductScreen: View {
     NavigationStack {
         AddProductScreen(product: .preview)
             .environment(ProductStore(httpClient: .development))
-            .environment(
-                \.uploaderService,
-                UploaderService(httpClient: .development)
-            )
+            .environment(\.mediaManager, MediaManager(httpClient: .development))
     }
 }

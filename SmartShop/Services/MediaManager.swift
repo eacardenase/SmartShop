@@ -1,5 +1,5 @@
 //
-//  UploaderService.swift
+//  MediaManager.swift
 //  SmartShop
 //
 //  Created by Edwin Cardenas on 11/28/26.
@@ -16,8 +16,16 @@ enum MimeType: String {
     }
 }
 
-struct UploaderService {
+struct MediaManager {
     let httpClient: HTTPClient
+
+    func download(from url: URL?) async throws -> Data? {
+        guard let url else { return nil }
+
+        let (data, _) = try await URLSession.shared.data(from: url)
+
+        return data
+    }
 
     func upload(
         data: Data,
