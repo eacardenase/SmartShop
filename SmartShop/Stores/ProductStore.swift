@@ -67,16 +67,26 @@ class ProductStore {
     }
 
     func updateProduct(_ product: Product) async throws {
+        guard let productId = product.id else {
+            throw ProductError.productNotFound
+        }
+
         let resource = Resourse(
-            url: Constants.Urls.products,
+            url: Constants.Urls.updateProduct(with: productId),
             method: .put(product.encode()),
-            modelType: CreateProductResponse.self
+            modelType: UpdateProductResponse.self
         )
 
         let response = try await httpClient.load(resource)
 
-        guard response.success else {
+        guard response.success, let updatedProduct = response.product else {
             throw ProductError.operationFailed(response.message)
+        }
+
+        if let idx = myProducts.firstIndex(where: { $0.id == productId }) {
+            myProducts[idx] = updatedProduct
+        } else {
+            throw ProductError.productNotFound
         }
     }
 

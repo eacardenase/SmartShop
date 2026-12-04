@@ -70,6 +70,12 @@ nonisolated struct CreateProductResponse: GenericServerResponse {
     let product: Product?
 }
 
+nonisolated struct UpdateProductResponse: GenericServerResponse {
+    let success: Bool
+    let message: String
+    let product: Product?
+}
+
 nonisolated struct DeleteProductResponse: GenericServerResponse {
     let success: Bool
     var message: String

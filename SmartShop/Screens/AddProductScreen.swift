@@ -95,6 +95,20 @@ struct AddProductScreen: View {
                 name = product.name
                 price = product.price
                 description = product.description
+
+                do {
+                    guard
+                        let data = try await mediaManager.download(
+                            from: product.photoUrl
+                        )
+                    else { return }
+
+                    image = UIImage(data: data)
+                } catch {
+                    print(
+                        "DEBUG: Failed to download product image with error: \(error.localizedDescription)"
+                    )
+                }
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
