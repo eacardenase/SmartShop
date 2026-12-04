@@ -55,6 +55,7 @@ struct ProductImage: View {
                 Rectangle()
                     .fill(.gray.opacity(0.5))
                     .clipShape(.rect(cornerRadius: 25))
+                    .scaledToFit()
 
                 ProgressView()
             }

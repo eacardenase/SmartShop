@@ -13,11 +13,12 @@ struct ProductDetailScreen: View {
     @Environment(ProductStore.self) var productStore
     @Environment(\.dismiss) var dismiss
 
+    @State private var showUpdateProductSheet = false
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 ProductImage(photoUrl: product.photoUrl)
-                    .frame(maxWidth: .infinity, alignment: .center)
 
                 Text(product.name)
                     .font(.largeTitle)
@@ -39,6 +40,20 @@ struct ProductDetailScreen: View {
                         await deleteProduct()
                     }
                 }
+            }
+
+            ToolbarItem(placement: .primaryAction) {
+                Button(role: .confirm) {
+                    showUpdateProductSheet.toggle()
+                } label: {
+                    Image(systemName: "pencil")
+                }
+
+            }
+        }
+        .sheet(isPresented: $showUpdateProductSheet) {
+            NavigationStack {
+                AddProductScreen(product: product)
             }
         }
     }

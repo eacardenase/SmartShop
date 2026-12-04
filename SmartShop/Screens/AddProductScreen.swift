@@ -9,6 +9,8 @@ import PhotosUI
 import SwiftUI
 
 struct AddProductScreen: View {
+    var product: Product?
+
     @Environment(ProductStore.self) private var productStore
     @Environment(\.uploaderService) private var uploaderService
     @Environment(\.dismiss) var dismiss
@@ -72,11 +74,13 @@ struct AddProductScreen: View {
                     }
                 }
             }
-            .navigationTitle("New Product")
+            .navigationTitle("\(product == nil ? "New" : "Update") Product")
             .task(id: selectedPhotoItem) {
                 guard
                     let selectedPhotoItem,
-                    let data = try? await selectedPhotoItem.loadTransferable(type: Data.self)
+                    let data = try? await selectedPhotoItem.loadTransferable(
+                        type: Data.self
+                    )
                 else {
                     print("DEBUG: Failed to get selected photo.")
 
@@ -84,6 +88,13 @@ struct AddProductScreen: View {
                 }
 
                 image = UIImage(data: data)
+            }
+            .task {
+                guard let product else { return }
+
+                name = product.name
+                price = product.price
+                description = product.description
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -143,9 +154,20 @@ struct AddProductScreen: View {
     }
 }
 
-#Preview {
+#Preview("New Product") {
     NavigationStack {
-        AddProductScreen()
+        AddProductScreen(product: nil)
+            .environment(ProductStore(httpClient: .development))
+            .environment(
+                \.uploaderService,
+                UploaderService(httpClient: .development)
+            )
+    }
+}
+
+#Preview("Update Product") {
+    NavigationStack {
+        AddProductScreen(product: .preview)
             .environment(ProductStore(httpClient: .development))
             .environment(
                 \.uploaderService,
