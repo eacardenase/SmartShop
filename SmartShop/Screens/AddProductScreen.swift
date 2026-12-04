@@ -137,6 +137,7 @@ struct AddProductScreen: View {
             }
 
             let product = Product(
+                id: product?.id,
                 name: name,
                 description: description,
                 price: price,
@@ -144,7 +145,12 @@ struct AddProductScreen: View {
                 userId: userId
             )
 
-            try await productStore.saveProduct(product)
+            if self.product == nil {
+                try await productStore.saveProduct(product)
+            } else {
+                try await productStore.updateProduct(product)
+            }
+
             dismiss()
         } catch {
             print(

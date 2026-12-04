@@ -66,6 +66,20 @@ class ProductStore {
         myProducts.append(product)
     }
 
+    func updateProduct(_ product: Product) async throws {
+        let resource = Resourse(
+            url: Constants.Urls.products,
+            method: .put(product.encode()),
+            modelType: CreateProductResponse.self
+        )
+
+        let response = try await httpClient.load(resource)
+
+        guard response.success else {
+            throw ProductError.operationFailed(response.message)
+        }
+    }
+
     func deleteProduct(_ product: Product) async throws {
         guard let productId = product.id else {
             throw ProductError.productNotFound
