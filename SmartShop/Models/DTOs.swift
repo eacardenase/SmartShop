@@ -7,22 +7,22 @@
 
 import Foundation
 
-protocol GenericServerResponse {
+protocol GenericServerResponse: Codable {
     var success: Bool { get }
     var message: String { get }
 }
 
-struct ErrorResponse: GenericServerResponse, Codable {
+nonisolated struct ErrorResponse: GenericServerResponse {
     let success: Bool
     let message: String
 }
 
-struct RegisterResponse: GenericServerResponse, Codable {
+nonisolated struct RegisterResponse: GenericServerResponse {
     let success: Bool
     let message: String
 }
 
-struct LoginResponse: GenericServerResponse, Codable {
+nonisolated struct LoginResponse: GenericServerResponse {
     let success: Bool
     let message: String
     let userId: Int
@@ -64,24 +64,24 @@ extension Product {
     }
 }
 
-struct CreateProductResponse: GenericServerResponse, Codable {
+nonisolated struct CreateProductResponse: GenericServerResponse {
     let success: Bool
     let message: String
-    let product: Product
+    let product: Product?
 }
 
-struct DeleteProductResponse: GenericServerResponse, Codable {
+nonisolated struct DeleteProductResponse: GenericServerResponse {
     let success: Bool
     var message: String
 }
 
-struct ProductsResponse: GenericServerResponse, Codable {
+nonisolated struct ProductsResponse: GenericServerResponse {
     let success: Bool
     let message: String
     let products: [Product]?
 }
 
-struct UploadDataResponse: GenericServerResponse, Codable {
+nonisolated struct UploadDataResponse: GenericServerResponse {
     let success: Bool
     let message: String
     let downloadUrl: URL?
