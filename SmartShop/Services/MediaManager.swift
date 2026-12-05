@@ -60,19 +60,14 @@ struct MediaManager {
         var body = Data()
         let linebreak = "\r\n"
 
-        body.append("--\(boundary)\(linebreak)".data(using: .utf8)!)
-        body.append(
-            "Content-Disposition: form-data; name=\"image\"; filename=\"upload.png\"\(linebreak)"
-                .data(using: .utf8)!
-        )
-        body.append(
-            "Content-Type: \(mimeType.value)\(linebreak)\(linebreak)".data(
-                using: .utf8
-            )!
-        )
+        body.append(Data("--\(boundary)\(linebreak)".utf8))
+        body.append(Data("Content-Disposition: form-data; name=\"image\"; filename=\"upload.png\"\(linebreak)".utf8))
+        body.append(Data("Content-Type: \(mimeType.value)\(linebreak)\(linebreak)".utf8))
+
         body.append(data)
-        body.append("\(linebreak)".data(using: .utf8)!)
-        body.append("--\(boundary)--\(linebreak)".data(using: .utf8)!)
+
+        body.append(Data("\(linebreak)".utf8))
+        body.append(Data("--\(boundary)--\(linebreak)".utf8))
 
         return body
     }

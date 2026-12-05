@@ -90,25 +90,7 @@ struct AddProductScreen: View {
                 image = UIImage(data: data)
             }
             .task {
-                guard let product else { return }
-
-                name = product.name
-                price = product.price
-                description = product.description
-
-                do {
-                    guard
-                        let data = try await mediaManager.download(
-                            from: product.photoUrl
-                        )
-                    else { return }
-
-                    image = UIImage(data: data)
-                } catch {
-                    print(
-                        "DEBUG: Failed to download product image with error: \(error.localizedDescription)"
-                    )
-                }
+                await populateProductDetails()
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -169,6 +151,28 @@ struct AddProductScreen: View {
         } catch {
             print(
                 "DEBUG: Failed to save product with error: \(error.localizedDescription)"
+            )
+        }
+    }
+
+    private func populateProductDetails() async {
+        guard let product else { return }
+
+        name = product.name
+        price = product.price
+        description = product.description
+
+        do {
+            guard
+                let data = try await mediaManager.download(
+                    from: product.photoUrl
+                )
+            else { return }
+
+            image = UIImage(data: data)
+        } catch {
+            print(
+                "DEBUG: Failed to download product image with error: \(error.localizedDescription)"
             )
         }
     }
