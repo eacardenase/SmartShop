@@ -79,6 +79,15 @@ struct HTTPClient {
 
     func load<T: Codable>(_ resource: Resourse<T>) async throws -> T {
         var request = URLRequest(url: resource.url)
+        var headers = resource.headers ?? [:]
+
+        if let token = KeychainStore<String>.get("jwt_token") {
+            headers["Authorization"] = "Bearer \(token)"
+        }
+
+        for (key, value) in headers {
+            request.setValue(value, forHTTPHeaderField: key)
+        }
 
         switch resource.method {
         case .get(let queryItems):
@@ -99,12 +108,6 @@ struct HTTPClient {
             request.httpBody = data
         case .delete:
             request.httpMethod = resource.method.name
-        }
-
-        if let headers = resource.headers {
-            for (key, value) in headers {
-                request.setValue(value, forHTTPHeaderField: key)
-            }
         }
 
         let (data, response) = try await session.data(for: request)
