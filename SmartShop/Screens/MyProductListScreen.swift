@@ -9,6 +9,9 @@ import SwiftUI
 
 struct MyProductListScreen: View {
     @State private var isPresented = false
+    @State private var showAlert = false
+    @State private var errorMessage: String?
+
     @Environment(ProductStore.self) private var productStore
     @AppStorage("userId") var userId: Int?
 
@@ -22,6 +25,10 @@ struct MyProductListScreen: View {
         }
         .listStyle(.plain)
         .navigationTitle("My Products")
+        .alert("Error", isPresented: $showAlert) {
+        } message: {
+            Text(errorMessage ?? "An unexpected error ocurred")
+        }
         .overlay(alignment: .center) {
             if productStore.myProducts.isEmpty {
                 ContentUnavailableView(
@@ -49,6 +56,9 @@ struct MyProductListScreen: View {
         do {
             try await productStore.loadProducts(for: userId)
         } catch {
+            errorMessage = error.localizedDescription
+            showAlert.toggle()
+
             print(
                 "DEBUG: Failed to load all products with error: \(error.localizedDescription)"
             )

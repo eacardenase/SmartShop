@@ -34,7 +34,7 @@ extension NetworkError: LocalizedError {
             )
         case .errorResponse(let errorResponse):
             NSLocalizedString(
-                "Error \(errorResponse.message)",
+                errorResponse.message,
                 comment: "Error Response"
             )
         }
