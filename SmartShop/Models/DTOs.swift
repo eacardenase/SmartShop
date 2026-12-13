@@ -92,3 +92,20 @@ nonisolated struct UploadDataResponse: GenericServerResponse {
     let message: String
     let downloadUrl: URL?
 }
+
+struct CartItem: Codable, Identifiable {
+    var id: Int?
+    var product: Product
+    var quantity: Int = 1
+}
+
+struct Cart: Codable {
+    var id: Int?
+    let userId: Int
+    var cartItems = [CartItem]()
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case userId = "user_id"
+    }
+}
