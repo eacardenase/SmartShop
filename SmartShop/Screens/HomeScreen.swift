@@ -42,8 +42,7 @@ extension AppScreen {
             }
         case .cart:
             NavigationStack {
-                Text("Cart")
-                    .navigationTitle("Cart")
+                CartScreen()
                     .requiresAuthentication()
             }
         case .profile:

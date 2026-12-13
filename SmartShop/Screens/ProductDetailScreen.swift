@@ -91,7 +91,7 @@ struct ProductDetailScreen: View {
 
     private func addToCart() async {
         do {
-            try await cartStore.add(product, quantity: 1)
+            try await cartStore.addProduct(product, quantity: 1)
         } catch {
             print(
                 "DEBUG: Failed to add product to cart with error: \(error.localizedDescription)"

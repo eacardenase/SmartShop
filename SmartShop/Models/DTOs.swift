@@ -107,6 +107,7 @@ struct Cart: Codable {
     enum CodingKeys: String, CodingKey {
         case id
         case userId = "user_id"
+        case cartItems = "cart_items"
     }
 }
 
@@ -114,4 +115,10 @@ nonisolated struct CartItemResponse: GenericServerResponse {
     let success: Bool
     let message: String
     var cartItem: CartItem?
+}
+
+nonisolated struct CartResponse: GenericServerResponse {
+    let success: Bool
+    let message: String
+    let cart: Cart?
 }

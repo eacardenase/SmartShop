@@ -17,7 +17,22 @@ class CartStore {
         self.httpClient = httpClient
     }
 
-    func add(_ product: Product, quantity: Int) async throws {
+    func loadCart() async throws {
+        let resource = Resourse(
+            url: Constants.Urls.loadCart,
+            modelType: CartResponse.self
+        )
+
+        let response = try await httpClient.load(resource)
+
+        guard response.success, let cart = response.cart else {
+            throw CartError.operationFailed(response.message)
+        }
+
+        self.cart = cart
+    }
+
+    func addProduct(_ product: Product, quantity: Int) async throws {
         guard let productId = product.id else {
             throw ProductError.productNotFound
         }
