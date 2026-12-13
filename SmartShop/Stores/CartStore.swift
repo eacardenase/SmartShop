@@ -32,8 +32,24 @@ class CartStore {
 
         let response = try await httpClient.load(resource)
 
-        guard response.success else {
-            return
+        guard response.success, let cartItem = response.cartItem else {
+            throw CartError.operationFailed(response.message)
+        }
+
+        guard let userId = UserDefaults.standard.userId else {
+            throw UserError.missingId
+        }
+
+        if cart == nil {
+            cart = Cart(userId: userId)
+        }
+
+        if let index = cart?.cartItems.firstIndex(where: {
+            $0.id == cartItem.id
+        }) {
+            cart?.cartItems[index] = cartItem
+        } else {
+            cart?.cartItems.append(cartItem)
         }
     }
 }

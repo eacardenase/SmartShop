@@ -19,3 +19,11 @@ enum ProductError: Error {
     case missingImage
     case uploadFailed(String)
 }
+
+enum UserError: Error {
+    case missingId
+}
+
+enum CartError: Error {
+    case operationFailed(String)
+}
