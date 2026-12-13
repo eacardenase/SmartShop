@@ -18,7 +18,7 @@ struct MyProductListScreen: View {
     var body: some View {
         List(productStore.myProducts) { product in
             NavigationLink {
-                ProductDetailScreen(product: product)
+                ProductDetailScreen(product: product, isPrivate: true)
             } label: {
                 ProductCellView(product: product, isPrivate: true)
             }

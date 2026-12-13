@@ -10,7 +10,8 @@ import SwiftUI
 struct ProductDetailScreen: View {
     let product: Product
 
-    @Environment(ProductStore.self) var productStore
+    @Environment(ProductStore.self) private var productStore
+    @Environment(CartStore.self) private var cartStore
     @Environment(\.dismiss) var dismiss
 
     @State private var showUpdateProductSheet = false
@@ -71,9 +72,18 @@ struct ProductDetailScreen: View {
     }
 }
 
-#Preview {
+#Preview("Product Details") {
     NavigationStack {
         ProductDetailScreen(product: .preview)
     }
     .environment(ProductStore(httpClient: .development))
+    .environment(CartStore(httpClient: .development))
+}
+
+#Preview("My Product Details") {
+    NavigationStack {
+        ProductDetailScreen(product: .preview, isPrivate: true)
+    }
+    .environment(ProductStore(httpClient: .development))
+    .environment(CartStore(httpClient: .development))
 }

@@ -10,14 +10,18 @@ import Observation
 
 @Observable
 class CartStore {
-    let httpClient: HTTPClient
+    private let httpClient: HTTPClient
     var cart: Cart?
 
     init(httpClient: HTTPClient) {
         self.httpClient = httpClient
     }
 
-    func addItem(_ productId: Int, quantity: Int) async throws {
+    func add(_ product: Product, quantity: Int) async throws {
+        guard let productId = product.id else {
+            throw ProductError.productNotFound
+        }
+
         let body = ["productId": productId, "quantity": quantity]
         let bodyData = try JSONEncoder().encode(body)
         let resource = Resourse(
