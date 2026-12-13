@@ -59,8 +59,6 @@ struct LoginScreen: View {
                 return
             }
 
-            print("DEBUG: \(response.token)")
-
             KeychainStore.set(
                 response.token,
                 forKey: "jwt_token"

@@ -18,7 +18,7 @@ struct ProductListScreen: View {
                 ProductCellView(product: product)
             }
         }
-        .navigationTitle("Products")
+        .navigationTitle("New Arrivals")
         .listStyle(.plain)
         .task {
             do {
