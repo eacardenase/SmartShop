@@ -109,3 +109,9 @@ struct Cart: Codable {
         case userId = "user_id"
     }
 }
+
+nonisolated struct CartItemResponse: GenericServerResponse {
+    let success: Bool
+    let message: String
+    var cartItem: CartItem?
+}
