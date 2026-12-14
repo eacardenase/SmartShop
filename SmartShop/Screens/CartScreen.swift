@@ -13,12 +13,28 @@ struct CartScreen: View {
     var body: some View {
         Group {
             if let cart = cartStore.cart, !cart.cartItems.isEmpty {
-                List {
-                    ForEach(cart.cartItems) { cartItem in
-                        Text(cartItem.product.name)
+                ScrollView {
+                    VStack(spacing: 20) {
+                        ForEach(cart.cartItems) { cartItem in
+                            CartItemCellView(cartItem: cartItem)
+                        }
 
+                        Button {
+
+                        } label: {
+                            Text(
+                                "Proceed to checkout ^[(\(cartStore.itemsCount) Item](inflect: true))"
+                            )
+                            .bold()
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(.green)
+                            .foregroundStyle(.white)
+                            .clipShape(.rect(cornerRadius: 16))
+                        }
                     }
                 }
+                .padding()
             } else {
                 ContentUnavailableView(
                     "No items in the cart",
@@ -26,7 +42,9 @@ struct CartScreen: View {
                 )
             }
         }
-        .navigationTitle("Cart")
+        .navigationTitle(
+            "Total: \(cartStore.total.formatted(.currency(code: "USD")))"
+        )
     }
 }
 

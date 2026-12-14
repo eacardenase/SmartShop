@@ -17,6 +17,22 @@ class CartStore {
         self.httpClient = httpClient
     }
 
+    var total: Double {
+        guard let cartItems = cart?.cartItems else {
+            return 0
+        }
+
+        return cartItems.reduce(0) { total, cartItem in
+            cartItem.product.price * Double(cartItem.quantity) + total
+        }
+    }
+
+    var itemsCount: Int {
+        cart?.cartItems.reduce(0) { total, cartItem in
+            cartItem.quantity + total
+        } ?? 0
+    }
+
     func loadCart() async throws {
         let resource = Resourse(
             url: Constants.Urls.loadCart,
