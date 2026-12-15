@@ -25,7 +25,7 @@ struct CartItemQuantityView: View {
                 if quantity == 1 {
                     quantityChangeType = .delete
                 } else {
-                    quantityChangeType = .update(quantity - 1)
+                    quantityChangeType = .update(-1)
                 }
             } label: {
                 Image(systemName: quantity == 1 ? "trash" : "minus")
@@ -36,7 +36,7 @@ struct CartItemQuantityView: View {
                 .fontWeight(.bold)
 
             Button {
-                quantityChangeType = .update(quantity + 1)
+                quantityChangeType = .update(1)
             } label: {
                 Image(systemName: "plus")
                     .frame(width: 24, height: 24)
@@ -51,25 +51,19 @@ struct CartItemQuantityView: View {
         .onAppear {
             quantity = cartItem.quantity
         }
-        .onChange(of: quantityChangeType) { oldValue, newValue in
-            print("DEBUG: Test 1")
+        .task(id: quantityChangeType) {
+            if let quantityChangeType {
+                switch quantityChangeType {
+                case .update(let value):
+                    quantity += value
 
-            guard let quantityChangeType else { return }
-
-            print("DEBUG: Test 2")
-
-            switch quantityChangeType {
-            case .update(let value):
-                quantity = value
-
-                Task {
-                    await updateProductQuantity(quantity)
+                    await updateProductQuantity(value)
+                case .delete:
+                    print("DEBUG: Delete cart item")
                 }
-            case .delete:
-                print("DEBUG: Delete cart item")
             }
 
-            print("DEBUG: Test 3")
+            quantityChangeType = nil
         }
     }
 
