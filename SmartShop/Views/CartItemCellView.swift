@@ -20,8 +20,15 @@ struct CartItemCellView: View {
                     .font(.title3)
 
                 Text(cartItem.product.price, format: .currency(code: "USD"))
+
+                CartItemQuantityView(cartItem: cartItem)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
+}
+
+#Preview {
+    CartItemCellView(cartItem: .preview)
+        .environment(CartStore(httpClient: .development))
 }

@@ -83,4 +83,8 @@ class CartStore {
             cart?.cartItems.append(cartItem)
         }
     }
+
+    func updateProduct(_ product: Product, quantity: Int) async throws {
+        try await addProduct(product, quantity: quantity)
+    }
 }

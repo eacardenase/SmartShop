@@ -99,6 +99,10 @@ struct CartItem: Codable, Identifiable {
     var quantity: Int = 1
 }
 
+extension CartItem {
+    static let preview = CartItem(product: .preview)
+}
+
 struct Cart: Codable {
     var id: Int?
     let userId: Int
