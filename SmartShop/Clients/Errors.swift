@@ -25,5 +25,6 @@ enum UserError: Error {
 }
 
 enum CartError: Error {
+    case cartItemNotFound
     case operationFailed(String)
 }

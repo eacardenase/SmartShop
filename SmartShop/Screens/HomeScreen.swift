@@ -56,6 +56,7 @@ extension AppScreen {
 
 struct HomeScreen: View {
     @State private var currentTab: AppScreen = .home
+    @Environment(CartStore.self) private var cartStore
 
     var body: some View {
         TabView(selection: $currentTab) {
@@ -64,6 +65,7 @@ struct HomeScreen: View {
                     .tabItem {
                         screen.label
                     }
+                    .badge(screen == .cart ? cartStore.itemsCount : 0)
             }
         }
     }
