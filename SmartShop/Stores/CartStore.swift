@@ -87,4 +87,24 @@ class CartStore {
     func updateProduct(_ product: Product, quantity: Int) async throws {
         try await addProduct(product, quantity: quantity)
     }
+
+    func deleteCartItem(_ cartItem: CartItem) async throws {
+        guard let cartItemId = cartItem.id else {
+            throw CartError.cartItemNotFound
+        }
+
+        let resource = Resourse(
+            url: Constants.Urls.deleteCartItem(cartItemId),
+            method: .delete,
+            modelType: DeleteCartItemResponse.self
+        )
+
+        let response = try await httpClient.load(resource)
+
+        guard response.success, let cart = cart else {
+            throw CartError.operationFailed(response.message)
+        }
+
+        self.cart?.cartItems = cart.cartItems.filter { $0.id != cartItemId }
+    }
 }

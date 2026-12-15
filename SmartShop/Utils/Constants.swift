@@ -28,5 +28,9 @@ struct Constants {
         static func deleteProduct(_ productId: Int) -> URL {
             URL(string: "http://localhost:8080/api/products/\(productId)")!
         }
+
+        static func deleteCartItem(_ cartItemId: Int) -> URL {
+            URL(string: "http://localhost:8080/api/cart/items/\(cartItemId)")!
+        }
     }
 }

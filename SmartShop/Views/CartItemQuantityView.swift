@@ -59,7 +59,7 @@ struct CartItemQuantityView: View {
 
                     await updateProductQuantity(value)
                 case .delete:
-                    print("DEBUG: Delete cart item")
+                    await deleteCartItem()
                 }
             }
 
@@ -76,6 +76,16 @@ struct CartItemQuantityView: View {
         } catch {
             print(
                 "DEBUG: Failed to update product quantity with error: \(error.localizedDescription)"
+            )
+        }
+    }
+
+    private func deleteCartItem() async {
+        do {
+            try await cartStore.deleteCartItem(cartItem)
+        } catch {
+            print(
+                "DEBUG: Failed to delete cart item with error: \(error.localizedDescription)"
             )
         }
     }

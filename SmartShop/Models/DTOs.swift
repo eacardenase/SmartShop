@@ -126,3 +126,8 @@ nonisolated struct CartResponse: GenericServerResponse {
     let message: String
     let cart: Cart?
 }
+
+nonisolated struct DeleteCartItemResponse: GenericServerResponse {
+    var success: Bool
+    var message: String
+}
