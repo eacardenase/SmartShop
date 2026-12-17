@@ -32,16 +32,19 @@ struct LoginScreen: View {
             SecureField("Password", text: $password)
                 .textInputAutocapitalization(.never)
 
+            if let message {
+                Text(message)
+            }
+
             Button("Log in") {
                 Task {
                     await login()
                 }
             }
             .buttonSizing(.flexible)
+            .listRowSeparator(.hidden)
             .buttonStyle(.borderedProminent)
             .disabled(!isFormValid)
-
-            Text(message ?? "")
         }
         .navigationTitle("Login")
     }
