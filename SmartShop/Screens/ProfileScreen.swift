@@ -11,12 +11,74 @@ struct ProfileScreen: View {
     @AppStorage("userId") private var userId: Int?
     @Environment(CartStore.self) private var cartStore
 
+    @State private var firstName = ""
+    @State private var lastName = ""
+    @State private var street = ""
+    @State private var city = ""
+    @State private var state = ""
+    @State private var zipCode = ""
+    @State private var country = ""
+    @State private var updatingUserProfile = false
+
+    private var isFormValid: Bool {
+        !firstName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !lastName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !street.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !city.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !state.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !country.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && isValidZipCode(zipCode)
+    }
+
+    private func isValidZipCode(_ zipCode: String) -> Bool {
+        let zipCodeRegex = "^[0-9]{5}(-[0-9]{4})?$"
+
+        return NSPredicate(format: "SELF MATCHES %@", zipCodeRegex)
+            .evaluate(with: zipCode)
+    }
+
     var body: some View {
-        Button("Sign out") {
-            KeychainStore<String>.delete("jwt_token")
-            userId = nil
-            cartStore.cart = nil
+        List {
+            Section("Personal Information") {
+                TextField("First name", text: $firstName)
+                TextField("Last name", text: $lastName)
+            }
+
+            Section("Address") {
+                TextField("Street", text: $street)
+                TextField("City", text: $city)
+                TextField("State", text: $state)
+                TextField("Zipcode", text: $zipCode)
+                TextField("Country", text: $country)
+            }
+
+            Button("Sign out") {
+                KeychainStore<String>.delete("jwt_token")
+                userId = nil
+                cartStore.cart = nil
+            }
         }
         .navigationTitle("Profile")
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button(role: .confirm) {
+                    Task {
+                        await updateUserInfo()
+                    }
+                }
+                .disabled(!isFormValid)
+            }
+        }
     }
+
+    private func updateUserInfo() async {
+
+    }
+}
+
+#Preview {
+    NavigationStack {
+        ProfileScreen()
+    }
+    .environment(CartStore(httpClient: .development))
 }
