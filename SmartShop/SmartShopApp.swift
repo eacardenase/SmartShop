@@ -11,6 +11,7 @@ import SwiftUI
 struct SmartShopApp: App {
     @State private var productStore = ProductStore(httpClient: HTTPClient())
     @State private var cartStore = CartStore(httpClient: .init())
+    @State private var userStore = UserStore(httpClient: .init())
 
     @AppStorage("userId") private var userId: Int?
 
@@ -20,6 +21,7 @@ struct SmartShopApp: App {
                 .environment(\.authenticationController, .development)
                 .environment(productStore)
                 .environment(cartStore)
+                .environment(userStore)
                 .environment(
                     \.mediaManager,
                     MediaManager(httpClient: HTTPClient())

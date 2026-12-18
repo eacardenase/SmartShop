@@ -133,3 +133,26 @@ nonisolated struct DeleteCartItemResponse: GenericServerResponse {
     var success: Bool
     var message: String
 }
+
+struct UserProfile: Codable {
+    let firstName: String?
+    let lastName: String?
+    let street: String?
+    let city: String?
+    let state: String?
+    let country: String?
+    let zipCode: String?
+
+    enum CodingKeys: String, CodingKey {
+        case street, city, state, country
+        case firstName = "first_name"
+        case lastName = "last_name"
+        case zipCode = "zip_code"
+    }
+}
+
+nonisolated struct UserProfileResponse: GenericServerResponse {
+    var success: Bool
+    var message: String
+    var userProfile: UserProfile?
+}

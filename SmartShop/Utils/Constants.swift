@@ -16,6 +16,7 @@ struct Constants {
         static let uploadImage = URL(string: "http://localhost:8080/api/products/upload")!
         static let loadCart = URL(string: "http://localhost:8080/api/cart")!
         static let cartItems = URL(string: "http://localhost:8080/api/cart/items")!
+        static let userProfile = URL(string: "http://localhost:8080/api/profile")!
 
         static func loadProducts(for userId: Int) -> URL {
             URL(string: "http://localhost:8080/api/products/user/\(userId)")!

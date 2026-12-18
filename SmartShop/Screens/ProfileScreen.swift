@@ -10,6 +10,7 @@ import SwiftUI
 struct ProfileScreen: View {
     @AppStorage("userId") private var userId: Int?
     @Environment(CartStore.self) private var cartStore
+    @Environment(UserStore.self) private var userStore
 
     @State private var firstName = ""
     @State private var lastName = ""
@@ -69,10 +70,44 @@ struct ProfileScreen: View {
                 .disabled(!isFormValid)
             }
         }
+        .task {
+            do {
+                let userProfile = try await userStore.getUserProfile()
+
+                firstName = userProfile.firstName ?? ""
+                lastName = userProfile.lastName ?? ""
+                street = userProfile.street ?? ""
+                city = userProfile.city ?? ""
+                state = userProfile.state ?? ""
+                country = userProfile.country ?? ""
+                zipCode = userProfile.zipCode ?? ""
+            } catch {
+                print(
+                    "DEBUG: Failed to get user profile with error: \(error.localizedDescription)"
+                )
+            }
+
+        }
     }
 
     private func updateUserInfo() async {
+        let userProfile = UserProfile(
+            firstName: firstName,
+            lastName: lastName,
+            street: street,
+            city: city,
+            state: state,
+            country: country,
+            zipCode: zipCode
+        )
 
+        do {
+            try await userStore.updateUserProfile(userProfile)
+        } catch {
+            print(
+                "DEBUG: Failed to update user profile with error: \(error.localizedDescription)"
+            )
+        }
     }
 }
 
@@ -81,4 +116,5 @@ struct ProfileScreen: View {
         ProfileScreen()
     }
     .environment(CartStore(httpClient: .development))
+    .environment(UserStore(httpClient: .development))
 }
