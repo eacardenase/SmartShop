@@ -48,6 +48,12 @@ struct Product: Codable, Identifiable {
     }
 }
 
+extension Encodable {
+    func encode() -> Data? {
+        try? JSONEncoder().encode(self)
+    }
+}
+
 extension Product {
     static var preview: Product = .init(
         id: 1,
@@ -58,10 +64,6 @@ extension Product {
         photoUrl: URL(string: "http://localhost:8080/uploads/chair-photo.png"),
         userId: 14
     )
-
-    func encode() -> Data? {
-        try? JSONEncoder().encode(self)
-    }
 }
 
 nonisolated struct CreateProductResponse: GenericServerResponse {
